@@ -35,9 +35,14 @@
         .hj-cc__view[hidden]{display:none}
         @media (max-width:480px){
             .hj-cc{left:0;right:0;bottom:0;width:100%;max-height:85vh;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom)}
-            .hj-cc__inner{padding:18px 18px 20px}
-            .hj-cc__actions{grid-template-columns:1fr}
+            .hj-cc__inner{padding:16px 18px 14px}
+            .hj-cc__title{font-size:17px;margin-bottom:6px}
+            .hj-cc__text{font-size:14px;line-height:1.5;margin-bottom:14px}
+            .hj-cc__actions{gap:8px}
+            .hj-cc__btn{font-size:14px;padding:10px 6px}
+            .hj-cc__btn--link{min-height:36px;padding:4px}
         }
+        @media (max-width:359px){.hj-cc__actions{grid-template-columns:1fr}}
         @media (prefers-reduced-motion:reduce){.hj-cc,.hj-cc__btn,.hj-cc__track,.hj-cc__track::after{transition:none}}
         @media print{.hj-cc{display:none!important}}
     </style>
@@ -119,7 +124,7 @@
             '<div class="hj-cc__inner">'+
               '<div class="hj-cc__view" data-view="main">'+
                 '<h2 class="hj-cc__title" id="hj-cc-title">Twoja prywatność, Twój wybór</h2>'+
-                '<p class="hj-cc__text" id="hj-cc-desc">Używamy niezbędnych plików cookie, aby strona działała poprawnie. Za Twoją zgodą użyjemy też cookie <strong>analitycznych</strong> (Google Analytics), by ulepszać stronę, oraz <strong>marketingowych</strong> (Meta Pixel, MailerLite), by docierać z informacjami o szkoleniach do zainteresowanych osób. Zgodę możesz zmienić w każdej chwili w stopce strony („Ustawienia cookies”).'+policy+'</p>'+
+                '<p class="hj-cc__text" id="hj-cc-desc">Cookies niezbędne zapewniają działanie strony. Za Twoją zgodą użyjemy też analitycznych i marketingowych (Google, Meta), by ulepszać stronę i nasze komunikaty. Wybór zmienisz w każdej chwili w stopce.'+policy+'</p>'+
                 '<div class="hj-cc__actions">'+
                   '<button type="button" class="hj-cc__btn" data-cc="reject">Odrzuć wszystkie</button>'+
                   '<button type="button" class="hj-cc__btn" data-cc="accept">Akceptuj wszystkie</button>'+
