@@ -2,9 +2,215 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
+    <!-- HarmonJa Cookie Consent v1 (RODO / Prawo komunikacji elektronicznej) — skrypty śledzące ładują się dopiero po zgodzie -->
+    <style id="hj-cc-style">
+        .hj-cc{position:fixed;left:24px;bottom:24px;z-index:10050;width:min(440px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow-y:auto;background:#fff;color:#333;border-radius:12px;box-shadow:0 12px 40px rgba(9,57,95,.18),0 2px 8px rgba(9,57,95,.08);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;font-size:15px;line-height:1.55;opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;overscroll-behavior:contain}
+        .hj-cc::before{content:"";display:block;height:4px;border-radius:12px 12px 0 0;background:linear-gradient(135deg,#00b4ff 0%,#22c7d6 100%)}
+        .hj-cc.is-visible{opacity:1;transform:none}
+        .hj-cc[hidden]{display:none}
+        .hj-cc__inner{padding:22px 24px 24px}
+        .hj-cc__title{margin:0 0 8px;font-size:18px;font-weight:700;line-height:1.3;color:#09395f}
+        .hj-cc__text{margin:0 0 18px;color:#333}
+        .hj-cc__text a,.hj-cc__fine a{color:#09395f;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+        .hj-cc__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .hj-cc__btn{appearance:none;border:2px solid #09395f;border-radius:8px;padding:11px 14px;min-height:44px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#09395f;color:#fff;transition:background-color .3s ease,color .3s ease,transform .3s ease}
+        .hj-cc__btn:hover{background:#0c4a7b;border-color:#0c4a7b}
+        .hj-cc__btn:active{transform:scale(.98)}
+        .hj-cc__btn--link{grid-column:1/-1;background:transparent;border-color:transparent;color:#09395f;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:6px}
+        .hj-cc__btn--link:hover{background:#f2fbfd;border-color:transparent}
+        .hj-cc__btn:focus-visible,.hj-cc__switch input:focus-visible+.hj-cc__track,.hj-cc a:focus-visible{outline:3px solid #00b4ff;outline-offset:2px}
+        .hj-cc__cats{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid #eaeaea}
+        .hj-cc__cat{padding:14px 0;border-bottom:1px solid #eaeaea}
+        .hj-cc__cat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .hj-cc__cat-name{font-weight:700;color:#09395f}
+        .hj-cc__cat-desc{margin:6px 0 0;font-size:14px;color:#555}
+        .hj-cc__always{font-size:13px;font-weight:600;color:#0b6f7a;white-space:nowrap}
+        .hj-cc__switch{position:relative;display:inline-flex;flex-shrink:0;cursor:pointer}
+        .hj-cc__switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+        .hj-cc__track{width:46px;height:26px;border-radius:50px;background:#c9d3da;position:relative;transition:background-color .3s ease}
+        .hj-cc__track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s ease}
+        .hj-cc__switch input:checked+.hj-cc__track{background:#09395f}
+        .hj-cc__switch input:checked+.hj-cc__track::after{transform:translateX(20px)}
+        .hj-cc__fine{margin:16px 0 0;font-size:13px;color:#555}
+        .hj-cc__view[hidden]{display:none}
+        @media (max-width:480px){
+            .hj-cc{left:0;right:0;bottom:0;width:100%;max-height:85vh;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+            .hj-cc__inner{padding:18px 18px 20px}
+            .hj-cc__actions{grid-template-columns:1fr}
+        }
+        @media (prefers-reduced-motion:reduce){.hj-cc,.hj-cc__btn,.hj-cc__track,.hj-cc__track::after{transition:none}}
+        @media print{.hj-cc{display:none!important}}
+    </style>
+    <script id="hj-cc-core">
+    (function(){
+        'use strict';
+        var KEY='hj_cookie_consent', VERSION=1, MAX_AGE=365*864e5;
+        var POLICY_URL=''; /* wpisz adres polityki prywatności, gdy powstanie, np. 'polityka-prywatnosci.html' */
+        var ADMIN='Instytut Rozwoju Terapii Poznawczo-Behawioralnej HarmonJa sp. z o.o.';
+
+        window.dataLayer=window.dataLayer||[];
+        function gtag(){window.dataLayer.push(arguments);}
+        if(typeof window.gtag!=='function'){window.gtag=gtag;}
+        gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+
+        function read(){
+            try{
+                var c=JSON.parse(localStorage.getItem(KEY));
+                if(c&&c.v===VERSION&&(Date.now()-c.t)<MAX_AGE){return c;}
+            }catch(e){}
+            return null;
+        }
+        function write(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}
+
+        function pushConsent(c){
+            gtag('consent','update',{
+                analytics_storage:c.a?'granted':'denied',
+                ad_storage:c.m?'granted':'denied',
+                ad_user_data:c.m?'granted':'denied',
+                ad_personalization:c.m?'granted':'denied'
+            });
+        }
+
+        function activate(c){
+            var nodes=document.querySelectorAll('script[type="text/plain"][data-consent]');
+            for(var i=0;i<nodes.length;i++){
+                var old=nodes[i], cat=old.getAttribute('data-consent');
+                if((cat==='analytics'&&!c.a)||(cat==='marketing'&&!c.m)){continue;}
+                var s=document.createElement('script');
+                if(old.getAttribute('data-src')){s.src=old.getAttribute('data-src');s.async=true;}
+                else{s.text=old.text;}
+                old.parentNode.replaceChild(s,old);
+            }
+        }
+
+        function wipe(prefixes){
+            var host=location.hostname, parts=host.split('.'), domains=['',host];
+            for(var i=1;i<parts.length-1;i++){domains.push('.'+parts.slice(i).join('.'));}
+            document.cookie.split(';').forEach(function(raw){
+                var name=raw.split('=')[0].trim();
+                if(!prefixes.some(function(p){return name.indexOf(p)===0;})){return;}
+                domains.forEach(function(d){
+                    document.cookie=name+'=; Max-Age=0; path=/'+(d?'; domain='+d:'');
+                });
+            });
+        }
+
+        function apply(c,prev){
+            write(c); pushConsent(c);
+            var revoked=prev&&((prev.a&&!c.a)||(prev.m&&!c.m));
+            if(revoked){
+                if(prev.a&&!c.a){wipe(['_ga','_gid','_gat']);}
+                if(prev.m&&!c.m){wipe(['_fbp','_fbc','_ml','ml_']);}
+                location.reload(); return;
+            }
+            activate(c);
+        }
+
+        /* ---------- UI ---------- */
+        var box, lastFocus=null;
+        function build(){
+            box=document.createElement('section');
+            box.className='hj-cc'; box.id='hj-cc';
+            box.setAttribute('role','dialog'); box.setAttribute('aria-modal','false');
+            box.setAttribute('aria-labelledby','hj-cc-title'); box.setAttribute('aria-describedby','hj-cc-desc');
+            box.hidden=true;
+            var policy=POLICY_URL?' Szczegóły znajdziesz w <a href="'+POLICY_URL+'">Polityce prywatności</a>.':'';
+            box.innerHTML=
+            '<div class="hj-cc__inner">'+
+              '<div class="hj-cc__view" data-view="main">'+
+                '<h2 class="hj-cc__title" id="hj-cc-title">Twoja prywatność, Twój wybór</h2>'+
+                '<p class="hj-cc__text" id="hj-cc-desc">Używamy niezbędnych plików cookie, aby strona działała poprawnie. Za Twoją zgodą użyjemy też cookie <strong>analitycznych</strong> (Google Analytics), by ulepszać stronę, oraz <strong>marketingowych</strong> (Meta Pixel, MailerLite), by docierać z informacjami o szkoleniach do zainteresowanych osób. Zgodę możesz zmienić w każdej chwili w stopce strony („Ustawienia cookies”).'+policy+'</p>'+
+                '<div class="hj-cc__actions">'+
+                  '<button type="button" class="hj-cc__btn" data-cc="reject">Odrzuć wszystkie</button>'+
+                  '<button type="button" class="hj-cc__btn" data-cc="accept">Akceptuj wszystkie</button>'+
+                  '<button type="button" class="hj-cc__btn hj-cc__btn--link" data-cc="settings" aria-controls="hj-cc" aria-expanded="false">Dostosuj ustawienia</button>'+
+                '</div>'+
+              '</div>'+
+              '<div class="hj-cc__view" data-view="settings" hidden>'+
+                '<h2 class="hj-cc__title" id="hj-cc-title-s" tabindex="-1">Ustawienia cookies</h2>'+
+                '<ul class="hj-cc__cats">'+
+                  '<li class="hj-cc__cat"><div class="hj-cc__cat-head"><span class="hj-cc__cat-name">Niezbędne</span><span class="hj-cc__always">Zawsze aktywne</span></div>'+
+                    '<p class="hj-cc__cat-desc">Zapewniają działanie strony i zapamiętują Twój wybór dotyczący cookies. Nie wymagają zgody.</p></li>'+
+                  '<li class="hj-cc__cat"><div class="hj-cc__cat-head"><span class="hj-cc__cat-name" id="hj-cc-l-a">Analityczne</span>'+
+                    '<label class="hj-cc__switch"><input type="checkbox" role="switch" data-cat="a" aria-labelledby="hj-cc-l-a" aria-describedby="hj-cc-d-a"><span class="hj-cc__track" aria-hidden="true"></span></label></div>'+
+                    '<p class="hj-cc__cat-desc" id="hj-cc-d-a">Google Analytics (Google Ireland Ltd.) — statystyki odwiedzin: które treści są czytane i skąd trafiasz na stronę. Pliki _ga, przechowywane do 2 lat.</p></li>'+
+                  '<li class="hj-cc__cat"><div class="hj-cc__cat-head"><span class="hj-cc__cat-name" id="hj-cc-l-m">Marketingowe</span>'+
+                    '<label class="hj-cc__switch"><input type="checkbox" role="switch" data-cat="m" aria-labelledby="hj-cc-l-m" aria-describedby="hj-cc-d-m"><span class="hj-cc__track" aria-hidden="true"></span></label></div>'+
+                    '<p class="hj-cc__cat-desc" id="hj-cc-d-m">Meta Pixel (Meta Platforms Ireland Ltd.) i MailerLite — pomiar skuteczności reklam na Facebooku i Instagramie oraz dopasowanie komunikatów o szkoleniach. Pliki _fbp, przechowywane do 90 dni.</p></li>'+
+                '</ul>'+
+                '<div class="hj-cc__actions">'+
+                  '<button type="button" class="hj-cc__btn" data-cc="reject">Odrzuć wszystkie</button>'+
+                  '<button type="button" class="hj-cc__btn" data-cc="save">Zapisz wybór</button>'+
+                  '<button type="button" class="hj-cc__btn hj-cc__btn--link" data-cc="accept">Akceptuj wszystkie</button>'+
+                '</div>'+
+                '<p class="hj-cc__fine">Administrator danych: '+ADMIN+' Część dostawców może przetwarzać dane poza Europejskim Obszarem Gospodarczym (m.in. w USA). Wybór zapamiętujemy na 12 miesięcy.'+policy+'</p>'+
+              '</div>'+
+            '</div>';
+            document.body.insertBefore(box,document.body.firstChild);
+            box.addEventListener('click',onClick);
+            box.addEventListener('keydown',function(e){
+                if(e.key==='Escape'&&read()){e.preventDefault();hide();}
+            });
+        }
+
+        function view(name){
+            var v=box.querySelectorAll('.hj-cc__view');
+            for(var i=0;i<v.length;i++){v[i].hidden=v[i].getAttribute('data-view')!==name;}
+            box.setAttribute('aria-labelledby',name==='settings'?'hj-cc-title-s':'hj-cc-title');
+            if(name==='settings'){box.removeAttribute('aria-describedby');}else{box.setAttribute('aria-describedby','hj-cc-desc');}
+        }
+
+        function show(mode){
+            if(!box){build();}
+            var c=read()||{a:false,m:false};
+            box.querySelector('[data-cat="a"]').checked=!!c.a;
+            box.querySelector('[data-cat="m"]').checked=!!c.m;
+            view(mode);
+            box.hidden=false;
+            requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add('is-visible');});});
+            if(mode==='settings'){box.querySelector('#hj-cc-title-s').focus({preventScroll:true});}
+        }
+
+        function hide(){
+            if(!box){return;}
+            box.classList.remove('is-visible');
+            setTimeout(function(){box.hidden=true;},400);
+            if(lastFocus&&document.contains(lastFocus)){lastFocus.focus({preventScroll:true});}
+            lastFocus=null;
+        }
+
+        function decide(c){
+            var prev=read();
+            c.v=VERSION; c.t=Date.now();
+            hide(); apply(c,prev);
+        }
+
+        function onClick(e){
+            var b=e.target.closest('[data-cc]'); if(!b){return;}
+            var act=b.getAttribute('data-cc');
+            if(act==='accept'){decide({a:true,m:true});}
+            else if(act==='reject'){decide({a:false,m:false});}
+            else if(act==='save'){decide({a:box.querySelector('[data-cat="a"]').checked,m:box.querySelector('[data-cat="m"]').checked});}
+            else if(act==='settings'){view('settings');box.querySelector('#hj-cc-title-s').focus({preventScroll:true});}
+        }
+
+        window.HJConsent={open:function(){lastFocus=document.activeElement;show('settings');},get:read};
+
+        function init(){
+            var c=read();
+            if(c){pushConsent(c);activate(c);}else{show('main');}
+            document.addEventListener('click',function(e){
+                var t=e.target.closest('[data-cookie-settings]');
+                if(t){e.preventDefault();window.HJConsent.open();}
+            });
+        }
+        if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+    })();
+    </script>
+    <!-- /HarmonJa Cookie Consent -->
     <link rel="icon" type="image/png" href="logo_kulka_flavicona.png">
     <!-- Meta Pixel Code -->
-    <script>
+    <script type="text/plain" data-consent="marketing">
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -16,9 +222,6 @@
     fbq('init', '25783689231272978');
     fbq('track', 'PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=25783689231272978&ev=PageView&noscript=1"
-    /></noscript>
     <!-- End Meta Pixel Code -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="4-letnie szkolenie w psychoterapii poznawczo-behawioralnej (CBT) — ścieżka ogólna. 1381 godzin dydaktycznych, superwizja, rozwój osobisty, staż kliniczny. Szkoła Psychoterapii HarmonJa.">
@@ -817,6 +1020,7 @@
                     <h3>Informacje</h3>
                     <ul class="footer-links">
                         <li><a href="kontakt.html">Polityka prywatności</a></li>
+                        <li><a href="#ustawienia-cookies" role="button" data-cookie-settings>Ustawienia cookies</a></li>
                         <li><a href="kontakt.html">Regulamin</a></li>
                         <li><a href="kontakt.html">Kontakt</a></li>
                     </ul>
