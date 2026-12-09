@@ -1646,6 +1646,43 @@
             .fy-item img, .fy-feature img, .fy-path, .fy-cta { transition: none; }
             .fy-lightbox[open] { animation: none; }
         }
+
+        /* Hero: rekomendacja PTTPB + rekrutacja 2027 */
+        .hr-pttpb { display: inline-flex; align-items: center; gap: 16px; margin: 0 auto 30px; padding: 10px 22px 10px 18px; background: #fff; border: 1px solid rgba(9, 57, 95, .08); border-radius: 50px; box-shadow: 0 10px 30px -12px rgba(9, 57, 95, .25); animation: fadeInUp .8s ease-out backwards; }
+        .hr-pttpb img { display: block; height: 48px; width: auto; }
+        .hr-pttpb-sep { width: 1px; height: 32px; background: var(--medium-gray); }
+        .hr-pttpb-txt { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0b7f99; white-space: nowrap; }
+        .hr-recruit { display: flex; align-items: center; gap: 22px; max-width: 750px; margin: 0 auto 26px; padding: 16px 16px 16px 26px; text-align: left; text-decoration: none; color: #fff; background: var(--dark-blue); border-radius: 22px; box-shadow: 0 18px 40px -16px rgba(9, 57, 95, .55); position: relative; overflow: hidden; isolation: isolate; animation: fadeInUp .8s ease-out .25s backwards; transition: transform .3s ease, box-shadow .3s ease; }
+        .hr-recruit::before { content: ''; position: absolute; z-index: -1; width: 340px; height: 340px; right: -120px; top: -170px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 180, 255, .4) 0%, transparent 65%); }
+        .hr-recruit:hover { transform: translateY(-2px); box-shadow: 0 24px 46px -16px rgba(9, 57, 95, .65); }
+        .hr-recruit:focus-visible { outline: 3px solid #00b4ff; outline-offset: 3px; }
+        .hr-recruit-main { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0; }
+        .hr-recruit-live { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8fe9f2; }
+        .hr-recruit-live i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #22c7d6; flex-shrink: 0; }
+        .hr-recruit-live i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #22c7d6; animation: hrPulse 2.4s ease-out infinite; }
+        @keyframes hrPulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+        .hr-recruit-title { font-size: 1.15rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+        .hr-recruit-cities { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+        .hr-recruit-cities > span:not(.sr-only) { font-size: .88rem; font-weight: 600; padding: 6px 13px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .28); }
+        .hr-recruit-go { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 12px 20px; border-radius: 50px; background: #fff; color: var(--dark-blue); font-weight: 700; font-size: .98rem; }
+        .hr-recruit-go svg { transition: transform .3s ease; }
+        .hr-recruit:hover .hr-recruit-go svg { transform: translateX(4px); }
+        @media (max-width: 768px) {
+            .hr-recruit { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 20px 20px; }
+            .hr-recruit-go { align-self: stretch; justify-content: center; }
+            .hr-pttpb { gap: 10px; padding: 8px 14px 8px 12px; margin-bottom: 24px; }
+            .hr-pttpb img { height: 42px; }
+            .hero-content { padding: 0 16px; }
+        }
+        @media (max-width: 400px) {
+            .hr-pttpb { flex-direction: column; gap: 8px; border-radius: 18px; padding: 14px 20px; }
+            .hr-pttpb-sep { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hr-pttpb, .hr-recruit { animation: none; }
+            .hr-recruit-live i::after { animation: none; }
+            .hr-recruit, .hr-recruit-go svg { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -1690,6 +1727,12 @@
             <div class="floating-shape shape-2"></div>
 
             <div class="hero-content">
+                <!-- Rekomendacja PTTPB — budowanie zaufania od pierwszego ekranu -->
+                <p class="hr-pttpb">
+                    <img src="pierwszy-rok/pttpb-logo.png" alt="Polskie Towarzystwo Terapii Poznawczej i Behawioralnej" width="800" height="184" fetchpriority="low">
+                    <span class="hr-pttpb-sep" aria-hidden="true"></span>
+                    <span class="hr-pttpb-txt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ośrodek rekomendowany</span>
+                </p>
                 <h1>
                     Rozpocznij swoją drogę w<br>
                     <span class="gradient-text">psychoterapii poznawczo-behawioralnej</span>
@@ -1699,6 +1742,16 @@
                 <p class="hero-lead">
                     Uczymy naukowej psychoterapii z&nbsp;sercem!
                 </p>
+
+                <!-- Rekrutacja 2027 — wyróżnienie -->
+                <a class="hr-recruit" href="rekrutacja.html">
+                    <span class="hr-recruit-main">
+                        <span class="hr-recruit-live"><i aria-hidden="true"></i>Trwa rekrutacja</span>
+                        <span class="hr-recruit-title">Nowe grupy startują we&nbsp;wrześniu&nbsp;2027</span>
+                    </span>
+                    <span class="hr-recruit-cities"><span class="sr-only">Miasta: </span><span>Warszawa</span><span>Gdańsk</span><span>Katowice</span></span>
+                    <span class="hr-recruit-go">Zgłoś się <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
 
                 <!-- ZMIANA 2: Uzupełniony tekst z linkami do programów -->
                 <p class="hero-note">
@@ -1825,7 +1878,7 @@
                         </div>
                         <div class="fy-pttpb">
                             <p class="fy-pttpb-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ośrodek rekomendowany</p>
-                            <img src="pierwszy-rok/pttpb-logo.png" alt="Polskie Towarzystwo Terapii Poznawczej i Behawioralnej im. prof. Zdzisława Bizonia" width="336" height="77" loading="lazy" decoding="async">
+                            <img src="pierwszy-rok/pttpb-logo.png" alt="Polskie Towarzystwo Terapii Poznawczej i Behawioralnej im. prof. Zdzisława Bizonia" width="800" height="184" loading="lazy" decoding="async">
                             <p>HarmonJa jest ośrodkiem rekomendowanym przez Polskie Towarzystwo Terapii Poznawczej i&nbsp;Behawioralnej (PTTPB) do prowadzenia obu czteroletnich programów.</p>
                         </div>
                     </div>
