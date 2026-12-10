@@ -1674,9 +1674,22 @@
             .hr-pttpb img { height: 42px; }
             .hero-content { padding: 0 16px; }
         }
-        @media (max-width: 400px) {
-            .hr-pttpb { flex-direction: column; gap: 8px; border-radius: 18px; padding: 14px 20px; }
+        @media (max-width: 560px) {
+            .hr-pttpb { flex-direction: column; gap: 8px; border-radius: 18px; padding: 14px 20px; max-width: 100%; }
             .hr-pttpb-sep { display: none; }
+            .hr-pttpb img { height: 40px; max-width: 100%; }
+            .hr-pttpb-txt { white-space: normal; font-size: .74rem; }
+        }
+        /* Mobile: hero bliżej góry, zwarte karty „Dlaczego HarmonJa” */
+        @media (max-width: 768px) {
+            .hero { padding-top: 36px; padding-bottom: 48px; min-height: 0; }
+            .features-grid { gap: 16px; }
+            .feature-card { padding: 24px 22px; }
+            .feature-icon { height: auto; margin-bottom: 14px; justify-content: flex-start; }
+            .feature-icon svg { width: 44px; height: 44px; }
+            .feature-card h3 { margin-bottom: 10px; }
+            .feature-card-wide .feature-icon { justify-content: flex-start; }
+            .feature-card-wide { text-align: left; }
         }
         @media (prefers-reduced-motion: reduce) {
             .hr-pttpb, .hr-recruit { animation: none; }
