@@ -1961,7 +1961,7 @@ fbq('track', 'PageView');
             .logo-container svg,
             .logo-container img,
             .logo-img {
-                height: 105px;
+                height: 76px;
             }
 
             .hero { padding: 70px 0 50px; }
@@ -1994,8 +1994,17 @@ fbq('track', 'PageView');
             }
 
             .featured-training {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
+            .featured-left, .featured-right { min-width: 0; }
+            /* Karty prowadzących: zdjęcie nad opisem, nic nie wychodzi poza ekran */
+            .featured-right > div[style*="display:flex"] { flex-direction: column; align-items: flex-start !important; gap: 16px !important; }
+            .featured-right > div[style*="display:flex"] > div[style*="flex:1"] { min-width: 0; width: 100%; }
+            .featured-right > div[style*="display:flex"] .trainer-avatar { width: 92px !important; height: 92px !important; }
+            .featured-right [style*="display:flex"] { flex-wrap: wrap; }
+            /* Pasek z liczbami (moduły / dni / godziny / superwizje): 2 × 2 na telefonie */
+            .featured-left div[style*="display:flex;gap:0"] { flex-wrap: wrap; }
+            .featured-left div[style*="display:flex;gap:0"] > div[style*="flex:1"] { flex: 1 1 50% !important; min-width: 0; }
 
             .featured-left { padding: 30px 24px; }
             .featured-right { padding: 30px 24px; }
@@ -4147,6 +4156,8 @@ fbq('track', 'PageView');
                 document.getElementById('cd-hours').textContent = '0';
                 document.getElementById('cd-mins').textContent = '0';
                 document.getElementById('cd-secs').textContent = '0';
+                var cdSec = document.getElementById('cd-secs').closest('.countdown-section');
+                if (cdSec) cdSec.hidden = true;
                 return;
             }
 
@@ -4178,6 +4189,8 @@ fbq('track', 'PageView');
                 document.getElementById('cd2-hours').textContent = '0';
                 document.getElementById('cd2-mins').textContent = '0';
                 document.getElementById('cd2-secs').textContent = '0';
+                var cdSec = document.getElementById('cd2-secs').closest('.countdown-section');
+                if (cdSec) cdSec.hidden = true;
                 return;
             }
 
@@ -4209,6 +4222,8 @@ fbq('track', 'PageView');
                 document.getElementById('cd3-hours').textContent = '0';
                 document.getElementById('cd3-mins').textContent = '0';
                 document.getElementById('cd3-secs').textContent = '0';
+                var cdSec = document.getElementById('cd3-secs').closest('.countdown-section');
+                if (cdSec) cdSec.hidden = true;
                 return;
             }
 
