@@ -1659,7 +1659,7 @@
             .logo-container svg,
             .logo-container img,
             .logo-img {
-                height: 105px;
+                height: 76px;
             }
 
             .hero h1 {
@@ -1778,6 +1778,10 @@
         .rekomendacja-banner { display: flex; align-items: center; gap: 24px; background: var(--light-blue); border: 2px solid var(--highlight-color); border-radius: 12px; padding: 24px 32px; margin: 30px 0 40px; box-shadow: 0 4px 16px rgba(0,180,255,0.12); max-width: 860px; margin-left: auto; margin-right: auto; }
         .rekomendacja-banner img { height: 64px; width: auto; flex-shrink: 0; }
         .rekomendacja-banner-text { color: var(--dark-blue); font-size: 1.05rem; font-weight: 600; line-height: 1.55; }
+        .hero-apply { display: inline-flex; align-items: center; justify-content: center; margin-top: 28px; padding: 16px 34px; border-radius: 50px; background: var(--dark-blue); color: #fff; font-weight: 700; font-size: 1.05rem; text-decoration: none; box-shadow: 0 14px 30px -12px rgba(9, 57, 95, .55); transition: transform .3s ease, box-shadow .3s ease; animation: fadeInUp 0.8s ease-out 0.6s backwards; }
+        .hero-apply:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -12px rgba(9, 57, 95, .6); color: #fff; }
+        .hero-apply:focus-visible { outline: 3px solid var(--highlight-color); outline-offset: 3px; }
+        @media (max-width: 768px) { .hero .hero-content { padding: 0 16px; } .hero-apply { display: flex; } }
         @media (max-width: 480px) { .rekomendacja-banner { flex-direction: column; text-align: center; padding: 20px 20px; gap: 16px; } }
     </style>
 </head>
@@ -1833,6 +1837,7 @@
                     <p class="rekrutacja-start-label">Rekrutacja otwarta</p>
                     <div class="countdown" id="countdown-hero"></div>
                 </div>
+                <a href="https://tally.so/r/vGJE5D" class="hero-apply" target="_blank" rel="noopener noreferrer">Wypełnij formularz zgłoszeniowy<span class="sr-only"> (otwiera się w nowej karcie)</span></a>
             </div>
         </section>
 
